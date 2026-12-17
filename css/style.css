@@ -51,7 +51,7 @@ a{color:inherit}
 @media (prefers-color-scheme: dark){.drop{border-color:#3a4566}}
 
 /* ===== 상태 줄 ===== */
-.status{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--surface);font-size:14px;display:flex;gap:10px;align-items:center;word-break:break-all}
+.status{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--surface);font-size:14px;display:flex;gap:10px;align-items:center;word-break:keep-all;overflow-wrap:anywhere}
 .status.error{background:var(--warn-soft);color:var(--warn)}
 .spinner{width:16px;height:16px;flex:none;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -104,3 +104,10 @@ input[type=text]{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--fg);
   .addr-row{flex-direction:column}
   .result-foot .btn{width:100%}
 }
+
+/* ===== 읽어낸 내용 보기 ===== */
+.textview{margin-top:10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.textview summary{cursor:pointer;padding:10px 14px;font-weight:500;color:var(--muted)}
+.textview summary:hover{color:var(--fg)}
+.textview pre{margin:0;padding:14px;border-top:1px solid var(--line);max-height:360px;overflow:auto;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--font);font-size:13px;line-height:1.7;background:var(--surface);border-radius:0 0 8px 8px}
+.status .ok{color:var(--ok);font-weight:700}

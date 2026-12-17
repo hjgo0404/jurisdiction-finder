@@ -26,7 +26,7 @@
 
   <!-- 파일 올리기 영역 -->
   <label class="drop" id="drop" for="fileInput">
-    <input type="file" id="fileInput" accept=".pdf,.docx,.hwp,.hwpx" hidden>
+    <input type="file" id="fileInput" accept=".pdf,.docx,.hwp,.hwpx,.doc" hidden>
     <span class="drop-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
     </span>
@@ -36,6 +36,12 @@
 
   <!-- 상태 표시 (파일 이름, 진행 상황) -->
   <div class="status" id="status" hidden role="status" aria-live="polite"></div>
+
+  <!-- 읽어낸 글자 보기 (확인용) -->
+  <details class="textview" id="textView" hidden>
+    <summary>파일에서 읽어낸 내용 보기</summary>
+    <pre id="textOut"></pre>
+  </details>
 
   <!-- 결과 영역 -->
   <section class="result" id="result" hidden aria-live="polite">
@@ -78,6 +84,7 @@
   </div>
 </footer>
 
+<script src="js/reader.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
