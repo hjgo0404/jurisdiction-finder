@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>관할</title>
-<meta name="description" content="고소장·소장 파일을 올리면 관할 법원·검찰청을 찾아줍니다. 파일은 내 컴퓨터 밖으로 나가지 않습니다.">
+<meta name="description" content="고소장·소장 파일을 올리면 관할 법원·공소청을 찾아줍니다. 파일은 내 컴퓨터 밖으로 나가지 않습니다.">
 <meta name="theme-color" content="#1f2a52">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
 <main class="wrap main">
   <div class="eyebrow">민사 소장 · 형사 고소장</div>
   <h1 class="h1">파일만 올리면 <em>관할</em>을 바로 알려드립니다</h1>
-  <p class="lead">피고·피고소인 주소를 찾아 관할 법원과 검찰청을 확인합니다. PDF, 워드(.docx), 한글(.hwp·.hwpx) 파일을 지원합니다.</p>
+  <p class="lead">피고·피고소인 주소를 찾아 관할 법원과 공소청(옛 검찰청)을 확인합니다. PDF, 워드(.docx), 한글(.hwp·.hwpx) 파일을 지원합니다.</p>
 
   <!-- 파일 올리기 영역 -->
   <label class="drop" id="drop" for="fileInput">
@@ -36,6 +36,12 @@
 
   <!-- 상태 표시 (파일 이름, 진행 상황) -->
   <div class="status" id="status" hidden role="status" aria-live="polite"></div>
+
+  <!-- 문서에서 찾은 당사자·주소 -->
+  <section class="found" id="found" hidden>
+    <div class="found-head"><span class="tag" id="foundType">문서</span><span class="found-title">문서에서 찾은 당사자 주소</span></div>
+    <ul class="found-list" id="foundList"></ul>
+  </section>
 
   <!-- 읽어낸 글자 보기 (확인용) -->
   <details class="textview" id="textView" hidden>
@@ -86,6 +92,7 @@
 
 <script src="data/courts.js"></script>
 <script src="js/matcher.js"></script>
+<script src="js/analyzer.js"></script>
 <script src="js/reader.js"></script>
 <script src="js/app.js"></script>
 </body>
