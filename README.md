@@ -34,3 +34,14 @@
 - 스캔(사진)으로 만든 PDF
 - 암호가 걸린 파일, ‘배포용 문서’로 저장된 한글 파일
 - 예전 워드 형식(.doc), 빈 파일
+
+## 인터넷 공개 (GitHub Pages, 무료)
+1. 저장소 **Settings → General** 맨 아래 **Danger Zone → Change visibility → Public**
+2. **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main**, 폴더 **/(root)** → **Save**
+3. 1~2분 뒤 주소: https://hjgo0404.github.io/jurisdiction-finder/
+- 공개되는 것은 사이트 프로그램뿐이며, 사용자가 올리는 서류는 어디에도 저장·전송되지 않습니다.
+- 검색엔진에는 나오지 않도록 설정되어 있습니다 (`index.html`의 `robots` 줄).
+
+## 고친 내용 반영
+GitHub에서 파일을 고치고 **Commit changes**를 누르면 1~2분 뒤 사이트에 자동 반영됩니다.
+반영이 안 보이면 브라우저에서 **Ctrl+Shift+R**(맥: Cmd+Shift+R)로 새로고침하세요.
