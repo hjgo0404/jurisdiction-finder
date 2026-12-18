@@ -37,9 +37,44 @@
   <!-- 상태 표시 (파일 이름, 진행 상황) -->
   <div class="status" id="status" hidden role="status" aria-live="polite"></div>
 
+  <!-- 결과 영역 -->
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="result-head">
+      <span class="tag" id="docType">소장</span>
+      <span class="result-hint" id="resultHint"></span>
+    </div>
+
+    <!-- 관할 답 (화면 동작 코드가 채움) -->
+    <div class="answer" id="answer"></div>
+
+    <!-- 시·도가 없어 여러 곳이 가능할 때 고르는 버튼 -->
+    <div class="pick" id="pick" hidden></div>
+
+    <div class="notice" id="notice" hidden></div>
+
+    <form class="addr" id="addrForm">
+      <label class="f" for="addrInput" id="addrLabel">찾은 주소 <span class="muted">(틀렸다면 고친 뒤 ‘다시 찾기’)</span></label>
+      <div class="addr-row">
+        <input type="text" id="addrInput" autocomplete="off" placeholder="예: 서울특별시 서초구 서초대로 219">
+        <button class="btn" type="submit" id="reBtn">다시 찾기</button>
+      </div>
+      <div class="addr-msg" id="addrMsg" hidden></div>
+    </form>
+
+    <div class="alt" id="alt" hidden>
+      <div class="alt-title">다른 관할도 가능합니다</div>
+      <ul class="alt-list" id="altList"></ul>
+    </div>
+
+    <div class="result-foot">
+      <button class="btn ghost sm" type="button" id="copyBtn">결과 복사</button>
+      <button class="btn ghost sm" type="button" id="resetBtn">다른 파일 확인</button>
+    </div>
+  </section>
+
   <!-- 문서에서 찾은 당사자·주소 -->
   <section class="found" id="found" hidden>
-    <div class="found-head"><span class="tag" id="foundType">문서</span><span class="found-title">문서에서 찾은 당사자 주소</span></div>
+    <div class="found-head"><span class="found-title">문서에서 찾은 당사자 주소</span></div>
     <ul class="found-list" id="foundList"></ul>
   </section>
 
@@ -48,39 +83,6 @@
     <summary>파일에서 읽어낸 내용 보기</summary>
     <pre id="textOut"></pre>
   </details>
-
-  <!-- 결과 영역 -->
-  <section class="result" id="result" hidden aria-live="polite">
-    <div class="result-head">
-      <span class="tag" id="docType">민사 소장</span>
-      <span class="preview-note" id="previewNote">디자인 미리보기 · 예시 결과</span>
-    </div>
-
-    <div class="answer">
-      <div class="answer-label">관할 법원</div>
-      <div class="answer-main" id="answerMain">서울중앙지방법원</div>
-      <div class="answer-why" id="answerWhy">근거: 피고 주소지 <b>서울특별시 서초구</b> (민사소송법 제2조·제3조, 보통재판적)</div>
-    </div>
-
-    <div class="addr">
-      <label class="f" for="addrInput">찾은 주소 <span class="muted">(틀렸다면 고친 뒤 ‘다시 찾기’)</span></label>
-      <div class="addr-row">
-        <input type="text" id="addrInput" value="서울특별시 서초구 서초대로 219">
-        <button class="btn" type="button" id="reBtn">다시 찾기</button>
-      </div>
-    </div>
-
-    <div class="alt">
-      <div class="alt-title">다른 관할도 가능합니다</div>
-      <ul class="alt-list" id="altList">
-        <li><b>수원지방법원 성남지원</b><span>원고 주소지 · 금전 청구의 의무이행지 (민사소송법 제8조)</span></li>
-      </ul>
-    </div>
-
-    <div class="result-foot">
-      <button class="btn ghost sm" type="button" id="resetBtn">다른 파일 확인</button>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
@@ -93,6 +95,7 @@
 <script src="data/courts.js"></script>
 <script src="js/matcher.js"></script>
 <script src="js/analyzer.js"></script>
+<script src="js/jurisdiction.js"></script>
 <script src="js/reader.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -191,7 +191,16 @@
       return { docType, parties: uniq, claim };
     }
 
-    return { analyze, findAddresses: t => findAddresses(prep(t)) };
+    // 사용자가 직접 입력한 주소: 도로명이 없어도 시·군·구만 있으면 인정
+    function parseLocation(addr) {
+      const t = prep(addr || '');
+      addrRe.lastIndex = 0;
+      const m = addrRe.exec(t);
+      if (!m) return null;
+      return { sido: m[1] || null, sigungu: m[2] === '세종시' ? '세종특별자치시' : m[2], gu: m[3] || null };
+    }
+
+    return { analyze, parseLocation, findAddresses: t => findAddresses(prep(t)) };
   }
 
   function analyzeDocument(text, finder) { return createAnalyzer(finder).analyze(text); }
