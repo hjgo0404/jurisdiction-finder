@@ -12,6 +12,7 @@
 
   async function readDocument(file) {
     const ext = file.name.split('.').pop().toLowerCase();
+    if (file.size === 0) throw new ReadError('빈 파일입니다(0바이트). 파일이 제대로 저장되었는지 확인해 주세요.');
     const buf = new Uint8Array(await file.arrayBuffer());
     let out;
     try {

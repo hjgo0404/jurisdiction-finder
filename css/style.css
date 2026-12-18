@@ -42,10 +42,10 @@ a{color:inherit}
 .drop{margin-top:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
   min-height:220px;padding:32px 20px;border:2px dashed #b9c5df;border-radius:14px;cursor:pointer;
   background:linear-gradient(160deg,var(--hero1),var(--hero2));transition:border-color .15s,transform .15s,box-shadow .15s}
-.drop:hover,.drop:focus-within{border-color:var(--accent)}
+.drop:hover,.drop:focus-within,.drop:focus-visible{border-color:var(--accent)}
 .drop.over{border-color:var(--accent);border-style:solid;transform:scale(1.01);box-shadow:0 8px 28px rgba(31,42,82,.15)}
 .drop-icon{color:var(--accent);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--bg)}
-.drop-title{font-size:17px;font-weight:700}
+.drop-title{font-size:17px;font-weight:700;word-break:keep-all}
 .drop-title u{color:var(--accent);text-underline-offset:3px}
 .drop-sub{font-size:13px;color:var(--muted);letter-spacing:.04em}
 @media (prefers-color-scheme: dark){.drop{border-color:#3a4566}}
@@ -121,7 +121,7 @@ input[type=text]{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--fg);
 .found-list li:first-child{border-top:0}
 .found-list .role{font-weight:700}
 .found-list .role.def{color:var(--accent)}
-.found-list .role small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.found-list .role small{display:block;word-break:keep-all;font-weight:400;font-size:12px;color:var(--muted)}
 .found-list .addr-text{word-break:keep-all;overflow-wrap:anywhere}
 .found-list .loc{grid-column:2;font-size:12px;color:var(--muted)}
 .found-list .loc b{color:var(--ok);font-weight:700}
@@ -144,4 +144,4 @@ input[type=text]{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--fg);
 .addr-msg{margin-top:8px;font-size:13px;color:var(--warn)}
 .alt-list span{word-break:keep-all}
 .result-foot{gap:8px}
-.found-list li{grid-template-columns:88px minmax(0,1fr)}
+.drop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

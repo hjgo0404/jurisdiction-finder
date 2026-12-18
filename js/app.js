@@ -171,6 +171,11 @@ copyBtn.addEventListener('click', async () => {
   setTimeout(() => { copyBtn.textContent = '결과 복사'; }, 1600);
 });
 
+// 키보드로도 파일 선택 (Tab으로 이동 후 Enter 또는 스페이스)
+drop.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+});
+
 // 클릭해서 선택
 fileInput.addEventListener('change', () => handleFile(fileInput.files[0]));
 
